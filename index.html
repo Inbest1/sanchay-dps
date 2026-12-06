@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>সঞ্চয় DPS — সঞ্চয় ও ডিপিএস প্ল্যান</title>
+<meta name="description" content="সঞ্চয় DPS — বাংলায় সঞ্চয় ও ডিপিএস প্ল্যান, ম্যাচিউরিটি ক্যালকুলেটর, ইউজার প্যানেল ও অ্যাডমিন প্যানেল। সাধারণ তথ্য, আর্থিক পরামর্শ নয়।">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="logo" href="#home">💰 সঞ্চয় <span>DPS</span></a>
+    <nav class="nav" id="mainNav">
+      <a href="#home">হোম</a>
+      <a href="#plans">প্ল্যান</a>
+      <a href="#calculator">ক্যালকুলেটর</a>
+      <a href="#notices">নোটিস</a>
+      <button class="btn btn-outline" id="navUserBtn" type="button">ইউজার প্যানেল</button>
+      <button class="btn btn-dark" id="navAdminBtn" type="button">অ্যাডমিন প্যানেল</button>
+    </nav>
+    <button class="menu-btn" id="menuBtn" type="button" aria-label="মেনু">☰</button>
+  </div>
+</header>
+<main class="wrap">
+  <section id="home" class="hero">
+    <div>
+      <p class="eyebrow">সঞ্চয় করুন • ভবিষ্যৎ গড়ুন</p>
+      <h1>ছোট ছোট সঞ্চয়ে<br>বড় স্বপ্ন পূরণ করুন</h1>
+      <p class="lead">সঞ্চয় DPS-এ মাসে অল্প অল্প করে জমা দিন। ৪টি ডিপিএস প্ল্যান, লাইভ ম্যাচিউরিটি ক্যালকুলেটর, ইউজার প্যানেল ও অ্যাডমিন প্যানেল — সব বাংলায়।</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#plans">প্ল্যান দেখুন</a>
+        <a class="btn btn-outline" href="#calculator">ম্যাচিউরিটি হিসাব করুন</a>
+      </div>
+      <p class="demo-note">ডেমো: কোনো পাসওয়ার্ড লাগবে না। নিচের ডেমো লগইন বোতাম দিয়ে ইউজার বা অ্যাডমিন প্যানেল খুলুন।</p>
+      <div class="hero-actions">
+        <button class="btn btn-primary" id="heroUserBtn" type="button">👤 ইউজার হিসেবে ডেমো লগইন</button>
+        <button class="btn btn-dark" id="heroAdminBtn" type="button">🛡️ অ্যাডমিন হিসেবে ডেমো লগইন</button>
+      </div>
+    </div>
+    <div class="hero-card">
+      <p class="hero-card-title">আজকের হিসাব — উদাহরণ</p>
+      <p class="big">৳২,০০০ <span>/ মাস</span></p>
+      <p>শিক্ষা প্ল্যান • ৭.৫% • ৫ বছর</p>
+      <hr>
+      <div class="kv"><span>মোট জমা</span><strong>৳১,২০,০০০</strong></div>
+      <div class="kv"><span>ম্যাচিউরিটি (আনুমানিক)</span><strong id="heroMaturity">৳১,৪৫,৯৬১</strong></div>
+      <p class="muted small">এটি ক্যালকুলেটরের আনুমানিক হিসাব। সুদের হার ও শর্ত পরিবর্তন হতে পারে।</p>
+    </div>
+  </section>
+  <section id="plans">
+    <h2>আমাদের ডিপিএস প্ল্যান</h2>
+    <p class="muted">৪টি প্ল্যান — আপনার লক্ষ্য অনুযায়ী বেছে নিন।</p>
+    <div class="grid" id="planGrid"></div>
+  </section>
+  <section id="calculator" class="card">
+    <h2>ম্যাচিউরিটি ক্যালকুলেটর</h2>
+    <p class="muted">মাসিক কিস্তি, মেয়াদ ও প্ল্যান বেছে নিন — ম্যাচিউরিটি, মোট জমা ও লাভ দেখুন।</p>
+    <div class="calc-grid">
+      <div>
+        <label for="calcPlan">প্ল্যান</label>
+        <select id="calcPlan"></select>
+        <label for="calcMonthly">মাসিক কিস্তি (৳)</label>
+        <input id="calcMonthly" type="number" min="500" max="50000" step="100" value="2000">
+        <label for="calcYears">মেয়াদ (বছর)</label>
+        <input id="calcYears" type="number" min="1" max="10" step="1" value="5">
+        <p class="muted small">সুদ হার: <strong id="calcRate">৭.৫%</strong> বার্ষিক (নির্বাচিত প্ল্যান অনুযায়ী)</p>
+        <button class="btn btn-primary" id="calcBtn" type="button">হিসাব করুন</button>
+      </div>
+      <div class="result" id="calcResult">
+        <div class="kv"><span>মোট জমা</span><strong id="resDeposit">৳১,২০,০০০</strong></div>
+        <div class="kv"><span>আনুমানিক লাভ</span><strong id="resProfit">৳২৫,৯৬১</strong></div>
+        <div class="kv total"><span>ম্যাচিউরিটি (আনুমানিক)</span><strong id="resMaturity">৳১,৪৫,৯৬১</strong></div>
+        <p class="muted small">সূত্র: মাসিক চক্রবৃদ্ধি — FV = P × [((1+r)ⁿ − 1) / r] × (1+r), যেখানে r = বার্ষিক হার ÷ ১২।</p>
+      </div>
+    </div>
+  </section>
+  <section id="notices">
+    <h2>নোটিস বোর্ড</h2>
+    <div id="noticeList" class="notice-list"></div>
+  </section>
+  <section id="userPanel" class="panel" hidden>
+    <div class="panel-head">
+      <h2>👤 ইউজার প্যানেল <span class="badge">ডেমো</span></h2>
+      <button class="btn btn-outline" id="logoutUserBtn" type="button">লগআউট</button>
+    </div>
+    <p class="muted">ডেমো ইউজার: <strong id="userName">রহিম উদ্দিন</strong> • <span id="userPhone">০১৭১২-৩৪৫৬৭৮</span></p>
+    <div class="tabs" role="tablist">
+      <button class="tab active" data-user-tab="dashboard" type="button">ড্যাশবোর্ড</button>
+      <button class="tab" data-user-tab="myDps" type="button">আমার DPS</button>
+      <button class="tab" data-user-tab="deposit" type="button">কিস্তি জমা</button>
+      <button class="tab" data-user-tab="newDps" type="button">নতুন DPS খুলুন</button>
+      <button class="tab" data-user-tab="withdraw" type="button">উত্তোলন</button>
+      <button class="tab" data-user-tab="history" type="button">লেনদেন ইতিহাস</button>
+    </div>
+    <div id="userTab-dashboard" class="tab-pane">
+      <div class="stats" id="userStats"></div>
+      <h3>আমার DPS অ্যাকাউন্ট</h3>
+      <div id="userDpsList"></div>
+    </div>
+    <div id="userTab-myDps" class="tab-pane" hidden>
+      <h3>আমার DPS অ্যাকাউন্ট ও অগ্রগতি</h3>
+      <div id="userDpsDetail"></div>
+    </div>
+    <div id="userTab-deposit" class="tab-pane" hidden>
+      <h3>কিস্তি জমা দিন</h3>
+      <form id="depositForm" class="form">
+        <label for="depositAccount">DPS অ্যাকাউন্ট</label>
+        <select id="depositAccount"></select>
+        <label for="depositAmount">পরিমাণ (৳)</label>
+        <input id="depositAmount" type="number" min="100" step="100" value="2000" required>
+        <label for="depositMethod">পেমেন্ট মাধ্যম</label>
+        <select id="depositMethod">
+          <option value="bKash">bKash</option>
+          <option value="Nagad">Nagad</option>
+          <option value="Rocket">Rocket</option>
+          <option value="Bank">ব্যাংক</option>
+        </select>
+        <label for="depositTrx">ট্রানজাকশন আইডি (ঐচ্ছিক)</label>
+        <input id="depositTrx" type="text" placeholder="যেমন: BK12345678">
+        <button class="btn btn-primary" type="submit">জমার অনুরোধ পাঠান</button>
+        <p class="muted small">জমা অ্যাডমিন অনুমোদন করলে ব্যালেন্সে যোগ হবে। ডেমোতে এটি “অপেক্ষমাণ” হিসেবে যাবে।</p>
+      </form>
+    </div>
+    <div id="userTab-newDps" class="tab-pane" hidden>
+      <h3>নতুন DPS খুলুন</h3>
+      <form id="newDpsForm" class="form">
+        <label for="newDpsPlan">প্ল্যান</label>
+        <select id="newDpsPlan"></select>
+        <label for="newDpsMonthly">মাসিক কিস্তি (৳)</label>
+        <input id="newDpsMonthly" type="number" min="500" max="50000" step="100" value="1000" required>
+        <label for="newDpsYears">মেয়াদ (বছর)</label>
+        <input id="newDpsYears" type="number" min="1" max="10" step="1" value="3" required>
+        <button class="btn btn-primary" type="submit">DPS খুলুন</button>
+      </form>
+      <p class="muted small" id="newDpsPreview"></p>
+    </div>
+    <div id="userTab-withdraw" class="tab-pane" hidden>
+      <h3>উত্তোলনের অনুরোধ</h3>
+      <form id="withdrawForm" class="form">
+        <label for="withdrawAmount">পরিমাণ (৳)</label>
+        <input id="withdrawAmount" type="number" min="500" step="100" value="5000" required>
+        <label for="withdrawMethod">মাধ্যম</label>
+        <select id="withdrawMethod">
+          <option value="bKash">bKash</option>
+          <option value="Nagad">Nagad</option>
+          <option value="Bank">ব্যাংক</option>
+        </select>
+        <button class="btn btn-primary" type="submit">উত্তোলনের অনুরোধ পাঠান</button>
+        <p class="muted small">বর্তমান ব্যালেন্স: <strong id="withdrawBalance">৳০</strong> — অ্যাডমিন অনুমোদন করলে টাকা কাটা হবে।</p>
+      </form>
+    </div>
+    <div id="userTab-history" class="tab-pane" hidden>
+      <h3>লেনদেন ইতিহাস</h3>
+      <div id="txnHistory"></div>
+    </div>
+  </section>
+  <section id="adminPanel" class="panel" hidden>
+    <div class="panel-head">
+      <h2>🛡️ অ্যাডমিন প্যানেল <span class="badge">ডেমো</span></h2>
+      <button class="btn btn-outline" id="logoutAdminBtn" type="button">লগআউট</button>
+    </div>
+    <p class="muted">ডেমো অ্যাডমিন — অনুমোদন করলে ইউজারের ব্যালেন্স সঙ্গে সঙ্গে আপডেট হয়।</p>
+    <div class="tabs" role="tablist">
+      <button class="tab active" data-admin-tab="overview" type="button">পরিসংখ্যান</button>
+      <button class="tab" data-admin-tab="approvals" type="button">অনুমোদন <span class="count" id="pendingCount">০</span></button>
+      <button class="tab" data-admin-tab="users" type="button">ইউজার তালিকা</button>
+      <button class="tab" data-admin-tab="plans" type="button">প্ল্যান যোগ</button>
+      <button class="tab" data-admin-tab="notices" type="button">নোটিস প্রকাশ</button>
+    </div>
+    <div id="adminTab-overview" class="tab-pane">
+      <div class="stats" id="adminStats"></div>
+      <h3>সাম্প্রতিক লেনদেন</h3>
+      <div id="adminRecent"></div>
+    </div>
+    <div id="adminTab-approvals" class="tab-pane" hidden>
+      <h3>অপেক্ষমাণ জমা ও উত্তোলন</h3>
+      <div id="pendingList"></div>
+    </div>
+    <div id="adminTab-users" class="tab-pane" hidden>
+      <h3>ইউজার তালিকা</h3>
+      <div id="adminUserList"></div>
+    </div>
+    <div id="adminTab-plans" class="tab-pane" hidden>
+      <h3>নতুন প্ল্যান যোগ করুন</h3>
+      <form id="addPlanForm" class="form">
+        <label for="planName">প্ল্যানের নাম</label>
+        <input id="planName" type="text" placeholder="যেমন: হজ প্ল্যান" required>
+        <label for="planRate">বার্ষিক সুদ হার (%)</label>
+        <input id="planRate" type="number" min="1" max="15" step="0.5" value="7" required>
+        <label for="planMin">সর্বনিম্ন মাসিক কিস্তি (৳)</label>
+        <input id="planMin" type="number" min="100" step="100" value="1000" required>
+        <label for="planMax">সর্বোচ্চ মাসিক কিস্তি (৳)</label>
+        <input id="planMax" type="number" min="500" step="100" value="20000" required>
+        <label for="planDesc">বিবরণ</label>
+        <input id="planDesc" type="text" placeholder="এই প্ল্যানটি কার জন্য?">
+        <button class="btn btn-primary" type="submit">প্ল্যান যোগ করুন</button>
+      </form>
+    </div>
+    <div id="adminTab-notices" class="tab-pane" hidden>
+      <h3>নোটিস প্রকাশ করুন</h3>
+      <form id="noticeForm" class="form">
+        <label for="noticeTitle">শিরোনাম</label>
+        <input id="noticeTitle" type="text" placeholder="নোটিসের শিরোনাম" required>
+        <label for="noticeBody">বিবরণ</label>
+        <textarea id="noticeBody" rows="3" placeholder="নোটিসের বিবরণ লিখুন" required></textarea>
+        <button class="btn btn-primary" type="submit">নোটিস প্রকাশ করুন</button>
+      </form>
+    </div>
+  </section>
+  <section class="card disclaimer">
+    <h3>গুরুত্বপূর্ণ নোট</h3>
+    <p>এই সাইটটি একটি ডেমো / শিক্ষামূলক নমুনা। এখানে দেখানো সুদের হার, প্ল্যান ও হিসাব আনুমানিক এবং সাধারণ তথ্য মাত্র — এটি আর্থিক পরামর্শ নয়। আসল টাকা জমা নেওয়া বা রিটার্নের প্রতিশ্রুতি দেওয়ার আগে প্রয়োজনীয় লাইসেন্স ও নিয়ম মেনে চলুন। Firebase সংযোগ না থাকলে ডেটা শুধু আপনার ব্রাউজারের localStorage-এ থাকে।</p>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <p>© ২০২৬ সঞ্চয় DPS • Firebase প্রজেক্ট: invest-54303 • GitHub: Inbest1</p>
+    <p class="muted small">ডেমো সাইট — কোনো আসল লেনদেন এখানে হয় না।</p>
+  </div>
+</footer>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script src="firebase-config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
